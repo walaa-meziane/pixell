@@ -1,0 +1,13 @@
+{
+  "name": "MedChain Emergency System",
+  "description": "Critical Care Operating System with AI-driven triage, blockchain-backed immutable records, and speech-to-text medical intake.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "AI Diagnosis",
+    "Blockchain Records",
+    "Real-time Triage"
+  ]
+}

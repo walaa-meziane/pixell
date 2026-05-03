@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidPatient(data) {
+      return data.name is string && data.name.size() > 0 &&
+             data.age is number && data.age >= 0 &&
+             data.triagePriority in ['Low', 'Medium', 'Critical'] &&
+             data.status in ['Waiting', 'Triage', 'Treating', 'Discharged'];
+    }
+
+    function isValidRecord(data) {
+      return data.patientId is string &&
+             data.blockchainHash is string &&
+             data.timestamp is timestamp;
+    }
+
+    match /patients/{patientId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidPatient(request.resource.data);
+      allow update: if isSignedIn() && isValidPatient(request.resource.data);
+      allow delete: if false; // Medical records are never deleted
+    }
+
+    match /records/{recordId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidRecord(request.resource.data);
+      allow update, delete: if false; // Immutable blockchain-style records
+    }
+  }
+}

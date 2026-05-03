@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient basic information and current triage status.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "gender": { "type": "string" },
+        "symptoms": { "type": "string" },
+        "triagePriority": { "type": "string", "enum": ["Low", "Medium", "Critical"] },
+        "status": { "type": "string", "enum": ["Waiting", "Triage", "Treating", "Discharged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "age", "triagePriority", "status"]
+    },
+    "MedicalRecord": {
+      "title": "Medical Record",
+      "description": "Immutable medical record entry with blockchain-style hashing.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "symptoms": { "type": "string" },
+        "diagnosis": { "type": "string" },
+        "triageLevel": { "type": "string" },
+        "blockchainHash": { "type": "string" },
+        "previousHash": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "blockchainHash", "timestamp"]
+    }
+  },
+  "firestore": {
+    "patients/{patientId}": {
+      "schema": "Patient",
+      "description": "Active patients in the ER system."
+    },
+    "records/{recordId}": {
+      "schema": "MedicalRecord",
+      "description": "Immutable medical records linked via hashing."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+dist/
+.env
+
+# Django
+backend/db.sqlite3
+backend/__pycache__/
+backend/*/migrations/__pycache__/
+backend/media/
+backend/staticfiles/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
