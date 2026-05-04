@@ -1,5 +1,9 @@
 from pathlib import Path
 from datetime import timedelta
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -14,6 +18,8 @@ ALLOWED_HOSTS = ['*']
 
 # Application definition
 INSTALLED_APPS = [
+    'daphne',
+    'channels',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -28,6 +34,7 @@ INSTALLED_APPS = [
     'accounts',
     'departments',
     'patients',
+    'samu',
 ]
 
 MIDDLEWARE = [
@@ -60,6 +67,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'medchain_backend.wsgi.application'
+ASGI_APPLICATION = 'medchain_backend.asgi.application'
 
 DATABASES = {
     'default': {

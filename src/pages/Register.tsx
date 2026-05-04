@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { authApi } from '../api';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { UserPlus, User, Mail, Phone, Briefcase, Lock, ShieldAlert } from 'lucide-react';
 
 export default function Register() {

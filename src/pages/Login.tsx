@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Lock, User, ShieldAlert } from 'lucide-react';
 
 export default function Login() {
@@ -102,6 +102,23 @@ export default function Login() {
         <p className="text-center text-xs text-slate-500 mt-2">
           New staff? <button onClick={() => navigate('/register')} className="text-cyan-400 hover:underline">Request Access</button>
         </p>
+        <div className="mt-6 border-t border-white/5 pt-4">
+          <button 
+            type="button"
+            onClick={async () => {
+              try {
+                const { authApi } = await import('../api');
+                const res = await authApi.devActivateAll();
+                alert(res.message);
+              } catch (e) {
+                alert('Error activating accounts');
+              }
+            }}
+            className="w-full py-2 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 text-xs font-bold rounded-lg border border-purple-500/30 transition-all"
+          >
+            [Dev Mode] Quick Activate All Pending Accounts
+          </button>
+        </div>
       </motion.div>
     </div>
   );

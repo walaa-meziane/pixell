@@ -5,6 +5,7 @@ class Doctor(AbstractUser):
     """Extended user model for medical staff."""
     ROLE_CHOICES = [
         ('doctor', 'Doctor'),
+        ('samu', 'SAMU Team'),
         ('admin', 'Admin'),
         ('superadmin', 'Super Admin'),
     ]

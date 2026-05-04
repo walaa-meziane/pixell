@@ -52,3 +52,30 @@ class AllDoctorsView(APIView):
         doctors = Doctor.objects.all().select_related('department')
         serializer = DoctorProfileSerializer(doctors, many=True)
         return Response(serializer.data)
+
+class ApproveDoctorView(APIView):
+    permission_classes = [IsSuperAdmin]
+
+    def post(self, request, pk):
+        try:
+            doctor = Doctor.objects.get(pk=pk)
+            doctor.is_active = True
+            doctor.save()
+            return Response({'message': f'Doctor {doctor.username} approved successfully.'})
+        except Doctor.DoesNotExist:
+            return Response({'error': 'Doctor not found'}, status=status.HTTP_404_NOT_FOUND)
+
+class DevActivateAllView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        count = Doctor.objects.filter(is_active=False).update(is_active=True)
+        return Response({'message': f'{count} accounts activated successfully.'})
+
+class SpeechToTextView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        # In a real app, you would use Whisper or Google Speech API here.
+        # For this demo, we return a mock transcript.
+        return Response({'transcript': "What is the diagnosis for this patient based on the uploaded files?"})

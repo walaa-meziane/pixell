@@ -8,4 +8,5 @@ urlpatterns = [
     path('api/auth/', include('accounts.urls')),
     path('api/departments/', include('departments.urls')),
     path('api/patients/', include('patients.urls')),
+    path('api/samu/', include('samu.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

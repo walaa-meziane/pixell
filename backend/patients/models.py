@@ -24,3 +24,25 @@ class Patient(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+
+class PatientFile(models.Model):
+    patient = models.ForeignKey(Patient, related_name='files', on_delete=models.CASCADE)
+    file = models.FileField(upload_to='patient_docs/')
+    file_name = models.CharField(max_length=255)
+    file_type = models.CharField(max_length=50, blank=True)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.file_name} for {self.patient.last_name}"
+
+class Consultation(models.Model):
+    patient = models.ForeignKey(Patient, related_name='consultations', on_delete=models.CASCADE)
+    doctor = models.ForeignKey('accounts.Doctor', on_delete=models.SET_NULL, null=True)
+    notes = models.TextField(help_text="Doctor's clinical notes")
+    prescription = models.TextField(blank=True, help_text="Ordonnance / Medication")
+    analysis_requests = models.TextField(blank=True, help_text="Requested lab tests/analyses")
+    attachment = models.FileField(upload_to='consultation_docs/', blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Consultation for {self.patient} on {self.created_at}"

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { authApi } from '../api';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Camera, Globe, Save, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -118,7 +118,7 @@ export default function Settings() {
             <div className="pt-6 border-t border-white/5">
               <button
                 onClick={handleSave}
-                disabled={loading || (!image)}
+                disabled={loading}
                 className="w-full py-4 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-bold rounded-2xl transition-all flex items-center justify-center gap-2"
               >
                 {loading ? (

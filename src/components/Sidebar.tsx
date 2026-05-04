@@ -10,7 +10,9 @@ import {
   HelpCircle,
   Archive,
   AlertTriangle,
-  LogOut
+  LogOut,
+  ShieldAlert,
+  Bot
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
@@ -28,8 +30,9 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
     { id: 'dashboard', label: t('dashboard'), icon: LayoutDashboard },
     { id: 'patients', label: t('patients'), icon: Users },
     { id: 'intake', label: t('intake'), icon: Mic },
-    { id: 'handover', label: t('handover'), icon: RefreshCcw },
+    { id: 'clinical-ai', label: 'Clinical AI', icon: Bot },
     { id: 'analytics', label: t('analytics'), icon: BarChart3 },
+    ...(user?.role === 'superadmin' ? [{ id: 'admin', label: 'Admin', icon: ShieldAlert }] : []),
     { id: 'settings', label: t('settings'), icon: Settings },
   ];
 
@@ -38,8 +41,13 @@ export default function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
       className="fixed left-0 top-0 h-full w-64 z-50 flex flex-col py-6 bg-slate-950/60 backdrop-blur-xl border-r border-white/10 shadow-2xl transition-all duration-500"
     >
       <div className="px-6 mb-10">
-        <h1 className="text-2xl font-black text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]">MedChain</h1>
-        <p className="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Emergency OS v1.0</p>
+        <div className="flex items-center gap-3 mb-2">
+          <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-lg shadow-cyan-500/20">
+            <img src="/logo.png" alt="Logo" className="w-full h-full object-cover" />
+          </div>
+          <h1 className="text-2xl font-black text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]">MedChain</h1>
+        </div>
+        <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Emergency System v1.0</p>
       </div>
 
       <nav className="flex-1 px-4 space-y-2">
